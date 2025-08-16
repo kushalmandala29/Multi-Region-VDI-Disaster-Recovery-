@@ -1,0 +1,29 @@
+{
+  "Comment": "Fail-over A record for VDI endpoints",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "vdi.example.com",
+        "Type": "A",
+        "SetIdentifier": "Primary",
+        "Failover": "PRIMARY",
+        "TTL": 60,
+        "ResourceRecords": [ { "Value": "<PRIMARY_IP>" } ],
+        "HealthCheckId": "<PRIMARY_HEALTH_CHECK_ID>"
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "vdi.example.com",
+        "Type": "A",
+        "SetIdentifier": "Secondary",
+        "Failover": "SECONDARY",
+        "TTL": 60,
+        "ResourceRecords": [ { "Value": "<SECONDARY_IP>" } ],
+        "HealthCheckId": "<SECONDARY_HEALTH_CHECK_ID>"
+      }
+    }
+  ]
+}
